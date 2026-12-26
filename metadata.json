@@ -1,0 +1,6 @@
+{
+  "name": "Student Attendance Portal QA Suite",
+  "description": "Production-ready Java 21, Spring Boot, Maven, JUnit 5 @Suite, and Mockito test engineering project with interactive source explorer, live hygiene and batch timing simulator, and security audit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

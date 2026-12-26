@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: student-attendance-portal
+  datasource:
+    # Zero secrets stored in config; override via environment variables in deployment
+    url: ${DB_URL:jdbc:h2:mem:attendance;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 1000
+          order_inserts: true
+          order_updates: true
+        generate_statistics: false
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    whitelabel:
+      enabled: false
+    include-stacktrace: never
+    include-message: never
+    include-exception: false
+    include-binding-errors: never
+
+# Externalized QA & runtime budgets bound via @ConfigurationProperties in AttendanceProperties
+attendance:
+  dataset-size: 60000
+  batch-size: 1000
+  max-query-length: 64
+  max-notes-length: 256
+  seed-budget-ms: 5000
+  query-budget-ms: 250
+  batch-flush-budget-ms: 200
+
+logging:
+  level:
+    root: INFO
+    com.portal.attendance: INFO
+    org.hibernate.SQL: WARN
